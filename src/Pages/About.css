@@ -1,0 +1,19 @@
+.about-full {
+  min-height: 100vh; /* full screen height */
+  width: 100%;       /* full width */
+  background: url("/images/banner1.jpg") 
+              no-repeat center center;
+  background-size: cover;
+  position: relative;
+  color: #000000; /* make text visible */
+}
+
+.about-full::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+}

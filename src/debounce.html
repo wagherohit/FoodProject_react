@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debounce Example</title>
+</head>
+
+<body>
+  <input type="search" id="searchdata" placeholder="Typing......" style="padding:30px">
+
+  <script>
+    const debounce = (func, delay) => {
+      let timer;
+      return (...args) => {
+        clearTimeout(timer); // clear previous timer
+        timer = setTimeout(() => {
+          func(...args); // call function after delay
+        }, delay);
+      };
+    };
+
+    document.getElementById('searchdata').addEventListener(
+      'input',
+      debounce((e) => {
+        console.log("Searching for:", e.target.value);
+      }, 2000)
+    );
+  </script>
+</body>
+
+</html>
